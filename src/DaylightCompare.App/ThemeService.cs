@@ -31,8 +31,8 @@ static class ThemeService
         _ => app.PlatformSettings?.GetColorValues().ThemeVariant == PlatformThemeVariant.Dark,
     };
 
-    /// <summary>번들한 기본 글꼴 (SeoulNamsan 400/700/800, fonts.md).</summary>
-    const string DefaultFontUri = "avares://DaylightCompare/Assets/Fonts#SeoulNamsan";
+    /// <summary>번들한 기본 글꼴 (Gowun Dodum 400, fonts.md).</summary>
+    const string DefaultFontUri = "avares://DaylightCompare/Assets/Fonts#Gowun Dodum";
 
     /// <summary>
     /// 설정 전체(모드·색 구성·글꼴·글자 크기)를 앱에 적용한다. 열려 있는 모든 창이 같이 바뀐다.
@@ -84,7 +84,7 @@ static class ThemeService
     }
 
 
-    public const string DefaultFontName = "SeoulNamsan";
+    public const string DefaultFontName = "Gowun Dodum";
 
     static FontFamily FontFamilyFor(string? name)
     {
