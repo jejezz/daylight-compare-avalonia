@@ -83,8 +83,8 @@ public sealed class LicensesWindow : Window
         page.Children.Add(Heading($"{s.LicensesProject} — {AppIdentity.DisplayName}"));
         page.Children.Add(Body(ReadAsset("LICENSE.txt")));
 
-        page.Children.Add(Heading("SeoulNamsan"));
-        page.Children.Add(Body(ReadAsset("seoul-namsan.txt")));
+        page.Children.Add(Heading("Gowun Dodum"));
+        page.Children.Add(Body(ReadAsset("gowun-dodum.txt")));
 
         page.Children.Add(Heading("Libraries"));
         foreach (var (name, license, url) in Libraries) page.Children.Add(Body($"{name} — {license}\n{url}"));

@@ -60,7 +60,7 @@ public sealed record AppSettings
     [JsonConverter(typeof(AppLocaleConverter))]
     public AppLocale? Locale { get; init; }
 
-    /// <summary>UI 글꼴 이름. null이면 기본(SeoulNamsan). 시스템에 설치된 글꼴 이름을 고를 수 있다.</summary>
+    /// <summary>UI 글꼴 이름. null이면 기본(Gowun Dodum). 시스템에 설치된 글꼴 이름을 고를 수 있다.</summary>
     [JsonPropertyName("ui_font_family")]
     public string? UiFontFamily { get; init; }
 
