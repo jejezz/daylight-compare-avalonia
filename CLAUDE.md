@@ -34,6 +34,9 @@ Beyond Compare와 같은 역할(폴더·텍스트·바이너리·이미지 비�
 - 정체성·버전은 `Directory.Build.props` 하나 (`AppIdentity`/`AppVersion`이 어셈블리 메타데이터로 읽음).
   표시 이름 `Daylight Compare`, 식별자 `art.zoomon.daylightcompare`(릴리스 후 변경 금지), 파일·설정 폴더 이름 `DaylightCompare`,
   Inno Setup `AppId` GUID는 `installer/windows/app.iss` (변경 금지). 첫 정식 릴리스 전 버전은 `0.1.0-rc.N`.
+- **릴리스**: 로컬 방식(application-release-templates `conventions/workflow.md`, `avalonia/`). 태그를 푸시한 뒤 OS마다 그 커밋에서
+  `scripts/package.sh --upload vX.Y.Z`(Windows는 Git Bash)를 실행해 초안 릴리스에 올리고, 모든 OS를 올리면 `gh release edit vX.Y.Z --draft=false`로
+  게시한다. 태그 푸시만으로는 아무것도 게시되지 않는다. 빌드 확인은 `scripts/package.sh`, 빠진 준비물은 `scripts/package.sh --check`.
 - 화면 문구는 `IAppStrings`(ko/en, `Localization/`), XAML은 `{DynamicResource Str.*}`, 코드는 `Strings.Current`로 읽는다
   (새 문구는 인터페이스 → 한국어 → 영어 순, XAML에서 쓰면 `Strings.PublishResources`에도 더한다).
 - 앱 아이콘: `tool/icon/draw_glyph.py`(글리프) → `tool/icon/avalonia_icons.py <고양이 경로>`(ico·png·macOS `installer/macos/AppIcon.icns`). 판 색 `hue 205` 고정(`assets/icon/cat.json`).
