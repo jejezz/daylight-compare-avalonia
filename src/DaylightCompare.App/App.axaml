@@ -5,8 +5,8 @@
              x:Class="DaylightCompare.App.App"
              RequestedThemeVariant="Default">
     <Application.Resources>
-        <!-- UI 글꼴: SeoulNamsan 400/700/800 (fonts.md). 폴백은 OS 글꼴. -->
-        <FontFamily x:Key="AppFont">avares://DaylightCompare/Assets/Fonts#SeoulNamsan</FontFamily>
+        <!-- UI 글꼴: Gowun Dodum 400 (fonts.md). 폴백은 OS 글꼴. -->
+        <FontFamily x:Key="AppFont">avares://DaylightCompare/Assets/Fonts#Gowun Dodum</FontFamily>
     </Application.Resources>
 
     <Application.Styles>

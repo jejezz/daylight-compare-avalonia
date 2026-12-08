@@ -344,7 +344,7 @@ public sealed class SettingsWindow : Window
         return wrap;
     }
 
-    /// <summary>UI 글꼴: 기본(SeoulNamsan) + 시스템에 설치된 모든 글꼴.</summary>
+    /// <summary>UI 글꼴: 기본(Gowun Dodum) + 시스템에 설치된 모든 글꼴.</summary>
     Control FontPicker() => FontPicker(
         ThemeService.DefaultFontName,
         () => Application.Current!.FindResource("AppFont") as FontFamily ?? FontFamily.Default,
