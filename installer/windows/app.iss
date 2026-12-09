@@ -1,7 +1,7 @@
 ; Inno Setup script for the Avalonia (NativeAOT) Windows build
 ; (adapted from jejezz/application-release-templates desktop/ @ conventions-v1).
 ;
-; Run by .github/workflows/release.yml's `build-windows` job on every `vX.Y.Z` tag push, which passes MyAppName /
+; Run by .github/workflows/release.yml's `build-windows` job when run with publish=true on a `vX.Y.Z` tag, which passes MyAppName /
 ; MyFileName / MyAppVersion / MyAppNumericVersion / MyAppExeName via `ISCC /D...` (read from Directory.Build.props).
 ; The fallbacks below are only for a local, manual compile — MyAppVersion 0.0.0 marks such a build.
 ; Build the app first: powershell -File scripts\publish-aot.ps1 (output: publish\aot).
