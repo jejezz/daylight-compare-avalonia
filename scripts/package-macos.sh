@@ -4,7 +4,7 @@
 #
 #   dist/<FileName>-<version>-macos-arm64.dmg
 #
-# Run on a Mac (scripts/package.sh does). Inputs come from the environment:
+# Run on a Mac (the release workflow's build-macos job does). Inputs come from the environment:
 #   FILE_NAME      executable / file-name stem        (Directory.Build.props AppFileName)
 #   DISPLAY_NAME   name shown in Finder               (AppDisplayName)
 #   APP_ID         bundle identifier                  (AppId)
@@ -16,8 +16,8 @@
 #                  An ad-hoc signature is enough to run on Apple Silicon but Gatekeeper still warns
 #                  ("unidentified developer") on first launch — see .github/release-notes-header.md.
 #
-# scripts/package.sh passes the keychain's Developer ID identity, then signs and notarizes the .dmg itself;
-# this script only produces a signed-or-ad-hoc .app and an unsigned .dmg container.
+# Signing and notarization with a Developer ID certificate are separate workflow steps (they need secrets),
+# so this script only produces a signed-or-ad-hoc .app and an unsigned .dmg container.
 
 set -euo pipefail
 

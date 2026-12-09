@@ -6,7 +6,7 @@
 #
 # The tarball holds the executable with its native libraries, an icon, a .desktop entry and install.sh, which puts the
 # app under ~/.local so it shows up in the desktop's app launcher (the same layout the Flutter release uses).
-# Run on Linux (scripts/package.sh does). Inputs from the environment:
+# Run on Linux (the release workflow's build-linux job does). Inputs from the environment:
 #   FILE_NAME  DISPLAY_NAME  APP_ID  VERSION   (Directory.Build.props: AppFileName, AppDisplayName, AppId, AppVersion)
 #   ARCH       x64 (default) — file name only; publish with the matching RID
 
