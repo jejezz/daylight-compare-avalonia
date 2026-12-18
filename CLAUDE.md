@@ -36,8 +36,10 @@ Beyond Compare와 같은 역할(폴더·텍스트·바이너리·이미지 비�
   Inno Setup `AppId` GUID는 `installer/windows/app.iss` (변경 금지). 첫 정식 릴리스 전 버전은 `0.1.0-rc.N`.
 - 화면 문구는 `IAppStrings`(ko/en, `Localization/`), XAML은 `{DynamicResource Str.*}`, 코드는 `Strings.Current`로 읽는다
   (새 문구는 인터페이스 → 한국어 → 영어 순, XAML에서 쓰면 `Strings.PublishResources`에도 더한다).
-- 앱 아이콘: `tool/icon/draw_glyph.py`(글리프) → `tool/icon/avalonia_icons.py <고양이 경로>`(ico·png·macOS `installer/macos/AppIcon.icns`). 판 색 `hue 205` 고정(`assets/icon/cat.json`).
-  `.icns`는 `tool/icon/make_icns.py`가 `installer/macos/app_icon_1024.png`에서 만들어 커밋해 두고, `scripts/package-macos.sh`가 앱 번들 `Contents/Resources`에 복사한다(`Info.plist`의 `CFBundleIconFile`=`AppIcon`). 마스터만 바뀌었으면 `make_icns.py`만 다시 돌린다.
+- 앱 아이콘은 겹친 파랑 문서 두 장 + 양방향 화살표 + 오른쪽 아래 고양이 발자국 도장이다(2026-12-18, 규약 icons.md의 "도장 방식"). `python3 tool/icon/make_compare_icon.py`가 직접 그려
+  `assets/icon/`, `src/DaylightCompare.App/Assets/app_icon.ico·png`, `installer/macos/app_icon_1024.png`·`AppIcon.icns`, `installer/linux/app_icon.png`을 만든다.
+  판은 크림색 단색, Windows·Linux는 판 없이 문서만. 도장은 모든 앱이 같은 크기(마스터 1024px에서 388px)이고 높이는 터미널·커맨더와 같은 약 91%다. 손으로 고치지 않는다.
+  `.icns`는 `scripts/package-macos.sh`가 앱 번들 `Contents/Resources`에 복사한다(`Info.plist`의 `CFBundleIconFile`=`AppIcon`). `generate_icons.py`는 공통 파일 사본이라 건드리지 않는다. 고양이 원본·`cat.json`은 쓰지 않는다.
 - 화면은 `tests/DaylightCompare.App.Tests`(Avalonia Headless + Skia)로 창을 띄우지 않고 그려 본다. `DCMP_SHOTS=<폴더>`를 주면 PNG를 남긴다 — 화면을 바꾸면 그림으로 확인한다.
 - 테스트: `dotnet test DaylightCompare.slnx`. 원격 통합 테스트는 asyncssh·pyftpdlib·wsgidav·cheroot가 있는 파이썬이 있어야 돌고(없으면 건너뜀), 다른 파이썬은 `DC_TEST_PYTHON`으로 준다. 실행: `dotnet run -c Release --project src\DaylightCompare.App`.
 - **브랜치 운영 — 로컬 `staging` (사용자 결정, 2026-11-13).**
