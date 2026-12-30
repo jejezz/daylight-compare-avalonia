@@ -45,6 +45,10 @@ public sealed class CompareHost : Window
 
     public CompareHost()
     {
+        // 제목 표시줄 바로 아래는 탭 줄(탭이 둘 이상)이거나 탭의 앱 바다. 둘의 색이 달라 이 창의 리소스로 바꿔 끼운다
+        UpdateTopSurface();
+        ResourcesChanged += (_, _) => UpdateTopSurface();
+        Platform.TitleBarStyle.Attach(this, "CompareTopSurface");
         Width = 1280;
         Height = 780;
         MinWidth = 900;
@@ -267,9 +271,17 @@ public sealed class CompareHost : Window
 
     static string FullTitle(Tab tab) => $"{tab.Content.WindowTitle} — {AppIdentity.DisplayName}";
 
+    void UpdateTopSurface()
+    {
+        if (this.TryFindResource(_stripBar.IsVisible ? "AppSurface" : "AppSurfaceHi", ActualThemeVariant, out var brush)
+            && !(Resources.TryGetValue("CompareTopSurface", out var now) && ReferenceEquals(now, brush)))
+            Resources["CompareTopSurface"] = brush;
+    }
+
     void UpdateStrip()
     {
         _stripBar.IsVisible = _tabs.Count > 1;
+        UpdateTopSurface();
         IBrush accent = this.TryFindResource("AppPrimary", ActualThemeVariant, out var found) && found is IBrush b ? b : Brushes.DodgerBlue;
         foreach (var tab in _tabs)
         {

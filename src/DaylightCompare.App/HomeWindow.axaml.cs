@@ -24,6 +24,7 @@ public partial class HomeWindow : Window
     public HomeWindow()
     {
         InitializeComponent();
+        Platform.TitleBarStyle.Attach(this, "AppSurface", hideTitle: true);
         Title = AppIdentity.DisplayName;
         AppTitle.Text = AppIdentity.DisplayName;
         HeaderTitle.Text = AppIdentity.DisplayName;

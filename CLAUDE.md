@@ -23,6 +23,7 @@ Beyond Compare와 같은 역할(폴더·텍스트·바이너리·이미지 비�
 - **Look and feel**은 규약 `conventions/ui-ux.md`, `theming.md`와 Daylight Commander의 모습을 따른다. 다른 점만 [UI_UX.md](UI_UX.md)에 적는다.
   색은 `{DynamicResource App...}`로만 읽는다.
 - **창 정책**: 비교·병합·정책 편집·설정은 독립 `Window`, 짧은 질문은 대화상자.
+- **제목 표시줄과 앱 바**: 규약 `title-bar.md`를 적용했다(2026-12-30). OS가 그리는 제목 표시줄을 `Platform/TitleBarStyle`(규약 템플릿 사본)이 바로 아래 면과 같은 색으로 칠하고, 창 테두리는 구분선 색을 섞은 색이다. 홈 창만 제목을 숨긴다. 비교 창은 탭이 하나면 앱 바, 둘 이상이면 탭 줄의 색이다(`CompareTopSurface`). 새 OS 창을 만들면 생성자에서 `TitleBarStyle.Attach`를 부른다. macOS는 **미확인**, Linux는 그대로다.
 - **새 창·대화상자·단추는 [UI_UX.md "창 크롬과 대화상자 단추"](UI_UX.md#창-크롬과-대화상자-단추)를 따른다** (공통 정책 원문: `snapdock-flutter/docs/WINDOW_CHROME.md`, 어긋나면 원문 우선).
   먼저 A/B/C/D/E 분류를 정한다 — 인-윈도 모달(A)은 별도 `Window`·타이틀바 없이 오버레이로, 단추는 주 동작 하나만 채운 알약(`accent`)·보조는 글자 단추(`text`), 회색 칩 금지.
   현재 코드 중 어긋난 곳은 같은 절 §7 목록(정책 적용 예정)에 있고 따로 옮긴다 — 새 코드가 그 패턴을 베끼지 않는다.
@@ -42,11 +43,11 @@ Beyond Compare와 같은 역할(폴더·텍스트·바이너리·이미지 비�
   `.icns`는 `scripts/package-macos.sh`가 앱 번들 `Contents/Resources`에 복사한다(`Info.plist`의 `CFBundleIconFile`=`AppIcon`). `generate_icons.py`는 공통 파일 사본이라 건드리지 않는다. 고양이 원본·`cat.json`은 쓰지 않는다.
 - 화면은 `tests/DaylightCompare.App.Tests`(Avalonia Headless + Skia)로 창을 띄우지 않고 그려 본다. `DCMP_SHOTS=<폴더>`를 주면 PNG를 남긴다 — 화면을 바꾸면 그림으로 확인한다.
 - 테스트: `dotnet test DaylightCompare.slnx`. 원격 통합 테스트는 asyncssh·pyftpdlib·wsgidav·cheroot가 있는 파이썬이 있어야 돌고(없으면 건너뜀), 다른 파이썬은 `DC_TEST_PYTHON`으로 준다. 실행: `dotnet run -c Release --project src\DaylightCompare.App`.
-- **브랜치 운영 — 로컬 `staging` (사용자 결정, 2026-11-13).**
+- **브랜치 운영 — `staging` (사용자 결정, 2026-11-13. push는 2026-12-30에 바꿈).**
   0. **`staging`이 있으면 `staging`이 최신이다 — `origin/main`이 아니다.** 새 기능·수정 브랜치는 **항상 `staging`에서 딴다**(`git checkout -b <브랜치> staging`). `origin/main`에서 따면 `staging`에만 있는 고침이 빠진다.
-  1. 작업은 기능·수정 브랜치(worktree)마다 하고, **커밋한 뒤 `staging`으로 머지**한다(`git checkout staging && git merge --no-ff <브랜치>`). `staging`은 `origin/main`에서 만들고 **로컬에만 둔다**(푸시하지 않는다).
+  1. 작업은 기능·수정 브랜치(worktree)마다 하고, **커밋한 뒤 `staging`으로 머지**한다(`git checkout staging && git merge --no-ff <브랜치>`). `staging`은 `origin/main`에서 만들고, 확인(빌드·관련 시험)이 통과해 머지했으면 **묻지 말고 `origin/staging`에 push한다**. 확인이 실패하면 머지하지 말고 알린다.
   2. **사용자의 빌드·실행 시험은 `staging`에서 한다.** 써 보게 할 것은 반드시 `staging`에 합쳐 두고, 체크아웃도 `staging`으로 둔다 — 고침이 다른 브랜치에만 있어 "고쳤는데 또 그렇다"가 되지 않게.
   3. **`staging`에서 사용자의 검증이 끝나면** 그때 PR을 만들어 올리고 `main`으로 병합한다. 검증 전에 브랜치마다 PR을 먼저 올리지 않는다.
   4. PR이 병합되면 `staging`을 `origin/main`에 맞춘다(병합·정리). 병합 끝난 기능 브랜치는 사용자에게 물어 지운다.
-- 커밋·푸시는 사용자가 요청할 때만. 앱 창은 요청받을 때만 띄운다. 한 번에 한 단계.
+- `staging`까지의 커밋·머지·push는 묻지 않고 한다(위 1). 앱 창은 요청받을 때만 띄운다. 한 번에 한 단계.
 - **시험은 바꾼 부분과 관련된 것만 돌린다.** 전체 시험(`dotnet test DaylightCompare.slnx`, 2분 이상)은 사용자가 요청하거나 먼저 물어보고 허락받았을 때만.
