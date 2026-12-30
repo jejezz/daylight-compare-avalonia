@@ -12,6 +12,7 @@ public abstract class DialogBase : Window
 
     protected DialogBase()
     {
+        Platform.TitleBarStyle.Attach(this, "AppSurfaceHi");
         SizeToContent = SizeToContent.WidthAndHeight;
         CanResize = false;
         ShowInTaskbar = false;

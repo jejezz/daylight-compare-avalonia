@@ -73,6 +73,26 @@ public sealed class CompareTabsTests : IDisposable
     }
 
     [AvaloniaFact]
+    public async Task 제목_표시줄은_탭이_하나면_앱_바와_둘이면_탭_줄과_같은_색이다()
+    {
+        Avalonia.Media.Color Of(Window w, string key) => ((Avalonia.Media.ISolidColorBrush)w.FindResource(key)!).Color;
+        var a1 = Write("a/x.txt", "one\n");
+        var b1 = Write("b/x.txt", "two\n");
+        var w = FolderCompareView.Open(null, Path.Combine(_dir, "a"), Path.Combine(_dir, "b"));
+        await Settle();
+        Assert.Equal(Of(w, "AppSurfaceHi"), Of(w, "CompareTopSurface"));
+        w.OpenFileTab(a1, b1);
+        await Settle();
+        Assert.Equal(Of(w, "AppSurface"), Of(w, "CompareTopSurface"));
+        App.Settings.Update(s => s with { Palette = DaylightCompare.Domain.Theme.ColorPalette.HighContrast });
+        await Settle();
+        Assert.Equal(Of(w, "AppSurface"), Of(w, "CompareTopSurface")); // 색 구성을 바꿔도 따라간다
+        App.Settings.Update(s => s with { Palette = DaylightCompare.Domain.Theme.ColorPalette.Saturn });
+        await Settle();
+        w.Close();
+    }
+
+    [AvaloniaFact]
     public async Task Ctrl_Tab으로_탭을_옮기고_Ctrl_W로_탭을_닫고_마지막이면_창이_닫힌다()
     {
         var a1 = Write("a/x.txt", "one\n");

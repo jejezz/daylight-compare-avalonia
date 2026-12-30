@@ -67,6 +67,7 @@ public sealed class SettingsWindow : Window
 
     SettingsWindow()
     {
+        Platform.TitleBarStyle.Attach(this, "AppBg");
         Width = 860;
         Height = 620;
         MinWidth = 420;
